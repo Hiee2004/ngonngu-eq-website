@@ -1,0 +1,129 @@
+import { useEffect, useRef } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { FaClock, FaEnvelope, FaPaperPlane, FaPhoneAlt } from "react-icons/fa";
+import { company } from "../../data/home";
+import { useLang } from "../../i18n/LangContext";
+import useSite, { telLink } from "../../hooks/useSite";
+import useMenus from "../../hooks/useMenus";
+import MenuLink from "../ui/MenuLink";
+import { getSocialIcon } from "../../data/socialIcons";
+
+const colTitle = "footer-title mb-5 text-xl font-semibold uppercase text-navy";
+const colLink = "footer-link border-b border-navy/60 py-3 font-light text-navy";
+const contactIcon = "mt-1.5 shrink-0 text-sm transition-transform duration-300 group-hover:scale-125 group-hover:text-white";
+
+export default function Footer() {
+  const { t } = useLang();
+  const menus = useMenus(); // cột Link nhanh / Chính sách: admin > Menu
+  const { info, text } = useSite(); // logo, công ty, liên hệ, fanpage, mạng xã hội: admin > Cấu hình chung
+  // Cuộn tới chân trang thì 4 cột lần lượt trượt lên (giống Camel, chạy lại mỗi lần đổi trang)
+  const { pathname } = useLocation();
+  const gridRef = useRef(null);
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) return el.classList.add("is-visible");
+    el.classList.remove("is-visible");
+    let io;
+    const timer = setTimeout(() => {
+      io = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          el.classList.add("is-visible");
+          io.disconnect();
+        }
+      }, { threshold: 0.15 });
+      io.observe(el);
+    }, 300);
+    return () => {
+      clearTimeout(timer);
+      io?.disconnect();
+    };
+  }, [pathname]);
+
+  return (
+    <footer className="relative mt-[120px] bg-sky"> {/* chừa đủ chỗ cho dải sóng cao 120px, không đè lên nội dung */}
+      {/* Đường sóng phía trên */}
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="absolute -top-[119px] left-0 h-[120px] w-full" aria-hidden="true">
+        <path d="M0,70 C400,-10 900,20 1440,40 L1440,120 L0,120 Z" fill="#e1f4fd" />
+        <path d="M0,95 C420,25 980,140 1440,55 L1440,120 L0,120 Z" fill="#00aeef" />
+        <path d="M0,95 C420,25 980,140 1440,55" fill="none" stroke="#ffffff" strokeOpacity="0.6" strokeWidth="1.5" />
+      </svg>
+
+      <div ref={gridRef} className="footer-reveal mx-auto grid max-w-7xl gap-10 px-4 pt-10 pb-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.6fr_1fr_0.8fr]">
+        <div className="text-navy">
+          {/* Logo giữ nguyên màu gốc: file có nền xanh đặc, thêm bộ lọc màu / vệt sáng sẽ lộ khung khác màu nền chân trang */}
+          <Link to="/" className="inline-block">
+            <img src={info.footerLogoUrl} alt={info.companyName || info.siteName} className="block h-16 w-auto transition-transform duration-500 hover:scale-105" />
+          </Link>
+          {info.companyName && <h3 className="mt-5 text-2xl font-semibold uppercase">{t(info.companyName)}</h3>}
+          {info.taxCode && <p className="mt-2 text-lg font-light">MST: {info.taxCode}</p>}
+          <ul className="mt-4 space-y-2 text-lg font-light">
+            <li className="group flex gap-2">
+              <FaPaperPlane className={contactIcon} />
+              <span><b className="font-semibold">{t("Địa chỉ:")}</b> {info.address}</span>
+            </li>
+            <li className="group flex gap-2">
+              <FaPhoneAlt className={contactIcon} />
+              <span><b className="font-semibold">Hotline:</b>{" "}
+                {info.hotlines.map((p, i) => (
+                  <span key={p}>{i > 0 && " - "}<a href={telLink(p)} className="hover:text-white">{p}</a></span>
+                ))}
+              </span>
+            </li>
+            <li className="group flex gap-2">
+              <FaEnvelope className={contactIcon} />
+              <span><b className="font-semibold">Email:</b> <a href={`mailto:${info.email}`} className="hover:text-white">{info.email}</a></span>
+            </li>
+            {info.workingHours && (
+              <li className="group flex gap-2">
+                <FaClock className={contactIcon} />
+                <span><b className="font-semibold">{t("Giờ làm việc:")}</b> {info.workingHours}</span>
+              </li>
+            )}
+          </ul>
+        </div>
+
+        <div>
+          <h4 className={colTitle}>{t("Link nhanh")}</h4>
+          {menus.quick.map((l) => (
+            <MenuLink key={l.label + l.url} url={l.url} className={`${colLink} last:border-0`}>{t(l.label)}</MenuLink>
+          ))}
+        </div>
+
+        <div>
+          <h4 className={colTitle}>{t("Chính sách")}</h4>
+          {menus.policy.map((l) => (
+            <MenuLink key={l.label + l.url} url={l.url} className={`${colLink} last:border-0`}>{t(l.label)}</MenuLink>
+          ))}
+        </div>
+
+        <div>
+          <h4 className={colTitle}>Fanpage</h4>
+          {info.fanpage ? (
+            <iframe
+              src={`https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(info.fanpage)}&tabs=&width=300&height=130&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=true`}
+              title="Fanpage Facebook"
+              loading="lazy"
+              className="h-[130px] w-full max-w-[300px] rounded border-0 bg-white"
+            />
+          ) : (
+            <div className="h-32 rounded bg-gray-300/80" />
+          )}
+          {info.socials.length > 0 && <h4 className={`${colTitle} mt-8`}>{t("Mạng xã hội")}</h4>}
+          <div className="flex flex-wrap gap-3">
+            {info.socials.map((s) => {
+              const Icon = getSocialIcon(s.icon);
+              return (
+                <a key={s.id ?? s.url} href={s.url} target="_blank" rel="noreferrer" aria-label={s.name} className="btn-fx flex h-11 w-11 items-center justify-center rounded-full bg-navy text-white shadow hover:bg-white hover:text-navy">
+                  <Icon />
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-white/40 py-4 text-center font-light text-navy">{text("footer.copyright", company.copyright)}</div>
+    </footer>
+  );
+}
