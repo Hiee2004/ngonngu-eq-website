@@ -1,7 +1,7 @@
-{
+﻿{
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://bios-composed-carries-sticker.trycloudflare.com/api/:path*" },
-    { "source": "/uploads/:path*", "destination": "https://bios-composed-carries-sticker.trycloudflare.com/uploads/:path*" },
+    { "source": "/api/:path*", "destination": "https://antibody-fallen-priorities-age.trycloudflare.com/api/:path*" },
+    { "source": "/uploads/:path*", "destination": "https://antibody-fallen-priorities-age.trycloudflare.com/uploads/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
