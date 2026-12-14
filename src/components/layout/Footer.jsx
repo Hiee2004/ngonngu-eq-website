@@ -40,15 +40,19 @@ export default function Footer() {
     };
   }, [pathname]);
 
+  // Trang Đội ngũ giáo viên tự có tranh sách + đồi + sóng ngay phía trên (TeacherList.jsx): không vẽ sóng riêng
+  const ownWave = pathname !== "/giao-vien";
+
   return (
-    <footer className="relative mt-[120px] bg-sky"> {/* chừa đủ chỗ cho dải sóng cao 120px, không đè lên nội dung */}
+    <footer className={`relative bg-sky ${ownWave ? "mt-[120px]" : ""}`}> {/* chừa đủ chỗ cho dải sóng cao 120px, không đè lên nội dung */}
       {/* Đường sóng phía trên */}
-      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="absolute -top-[119px] left-0 h-[120px] w-full" aria-hidden="true">
-        {/* Trang Đội ngũ giáo viên có dải đồi + sách ngay phía trên: bỏ lớp sóng nhạt để đồi nối thẳng vào sóng xanh */}
-        {pathname !== "/giao-vien" && <path d="M0,70 C400,-10 900,20 1440,40 L1440,120 L0,120 Z" fill="#e1f4fd" />}
-        <path d="M0,95 C420,25 980,140 1440,55 L1440,120 L0,120 Z" fill="#00aeef" />
-        <path d="M0,95 C420,25 980,140 1440,55" fill="none" stroke="#ffffff" strokeOpacity="0.6" strokeWidth="1.5" />
-      </svg>
+      {ownWave && (
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="absolute -top-[119px] left-0 h-[120px] w-full" aria-hidden="true">
+          <path d="M0,70 C400,-10 900,20 1440,40 L1440,120 L0,120 Z" fill="#e1f4fd" />
+          <path d="M0,95 C420,25 980,140 1440,55 L1440,120 L0,120 Z" fill="#00aeef" />
+          <path d="M0,95 C420,25 980,140 1440,55" fill="none" stroke="#ffffff" strokeOpacity="0.6" strokeWidth="1.5" />
+        </svg>
+      )}
 
       <div ref={gridRef} className="footer-reveal mx-auto grid max-w-7xl gap-10 px-4 pt-10 pb-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.6fr_1fr_0.8fr]">
         <div className="text-navy">

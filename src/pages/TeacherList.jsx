@@ -99,58 +99,17 @@ function TeacherRow({ slug, name, role, bio, image }) {
   );
 }
 
-// Dải trang trí cuối trang (ngay trên sóng chân trang): chồng sách + cây bên trái,
-// đồi vàng / xanh / hồng chạy ngang, trái tim + nét vàng bên phải.
-// Phần dưới 120px nằm lùi xuống sau đường sóng của Footer (xem -mb-[120px] ở dưới).
+// Tranh cuối trang (cắt nguyên từ thiết kế): chồng sách + cây, đồi vàng / xanh / hồng, trái tim,
+// và luôn cả đường sóng xanh của chân trang - nên Footer ở trang này không vẽ sóng riêng (xem Footer.jsx).
+// Mép trên mờ dần để hoà vào nền trời của trang.
 function FooterScene() {
   return (
-    <div className="pointer-events-none relative h-[230px] md:h-[300px]" aria-hidden="true">
-      <svg viewBox="0 0 1440 300" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-full w-full">
-        <defs>
-          <linearGradient id="hillGreen" x1="0" x2="1">
-            <stop offset="0" stopColor="#d9efa0" />
-            <stop offset="0.6" stopColor="#c6e57a" />
-            <stop offset="1" stopColor="#b3dc55" />
-          </linearGradient>
-          <linearGradient id="hillPink" x1="0" x2="1">
-            <stop offset="0" stopColor="#fbd3e2" stopOpacity="0" />
-            <stop offset="1" stopColor="#f7a9c8" />
-          </linearGradient>
-        </defs>
-        <path d="M0,190 C260,150 520,140 760,175 C1000,210 1220,150 1440,60 L1440,300 L0,300Z" fill="#fbf1b3" />
-        <path d="M640,230 C900,215 1180,170 1440,100 L1440,300 L640,300Z" fill="url(#hillPink)" />
-        <path d="M0,215 C260,185 500,205 760,225 C1020,245 1240,190 1440,140 L1440,300 L0,300Z" fill="url(#hillGreen)" />
-        <path d="M0,235 C320,215 640,250 960,245 C1180,242 1320,215 1440,190 L1440,300 L0,300Z" fill="#f2e27a" opacity="0.7" />
-      </svg>
-
-      {/* chồng sách + cây */}
-      <svg viewBox="0 0 340 220" className="absolute bottom-[96px] left-0 w-48 md:w-80">
-        <path d="M40 20 C20 60 22 120 40 170" stroke="#4f9a24" strokeWidth="5" fill="none" />
-        <g>
-          <path d="M40 60 C10 40 0 20 6 6 C30 14 44 34 40 60Z" fill="#7cc23a" />
-          <path d="M42 90 C70 70 90 66 104 72 C92 92 70 100 42 90Z" fill="#8fd04a" />
-          <path d="M38 115 C10 105 -4 90 0 76 C22 78 36 92 38 115Z" fill="#5fae2c" />
-          <path d="M42 140 C66 124 84 122 96 128 C86 146 64 152 42 140Z" fill="#7cc23a" />
-        </g>
-        {/* sách, dưới lên trên */}
-        <rect x="60" y="182" width="250" height="30" rx="6" fill="#f05a8a" />
-        <rect x="60" y="182" width="250" height="8" rx="4" fill="#fbe3ec" />
-        <rect x="80" y="150" width="225" height="32" rx="6" fill="#1fa3d6" />
-        <rect x="80" y="150" width="225" height="8" rx="4" fill="#dff3fb" />
-        <rect x="70" y="120" width="230" height="30" rx="6" fill="#3fc1b3" />
-        <rect x="70" y="120" width="230" height="8" rx="4" fill="#e3f8f5" />
-        <rect x="100" y="88" width="190" height="32" rx="6" fill="#f5a623" />
-        <rect x="100" y="88" width="190" height="8" rx="4" fill="#fff1d6" />
-        <path d="M270 92 L282 92 L282 116 L270 116Z" fill="#e48d0d" opacity="0.6" />
-      </svg>
-
-      {/* trái tim + nét vàng */}
-      <svg viewBox="0 0 300 110" className="absolute right-[3%] bottom-[150px] hidden w-64 md:block">
-        <path d="M10 98 C80 70 160 56 236 52" stroke="#fdc90f" strokeWidth="5" fill="none" strokeLinecap="round" />
-        <path d="M40 104 C100 84 170 72 230 66" stroke="#f6b400" strokeWidth="3" fill="none" strokeLinecap="round" />
-        <path d="M262 66 C244 50 238 38 242 28 C246 18 258 18 262 30 C266 18 280 20 282 30 C284 42 274 52 262 66Z" fill="none" stroke="#e5195f" strokeWidth="3.5" strokeLinecap="round" transform="rotate(-10 262 44) scale(1.15) translate(-36 -6)" />
-      </svg>
-    </div>
+    <img
+      src="/decor/teacher-footer.jpg"
+      alt=""
+      aria-hidden="true"
+      className="mt-6 -mb-[3px] block h-[130px] w-full object-cover object-[left_bottom] [mask-image:linear-gradient(to_bottom,transparent,#000_12%)] sm:h-auto"
+    />
   );
 }
 
@@ -160,8 +119,7 @@ export default function TeacherList() {
   return (
     <>
       <Breadcrumb items={[{ label: "Giới thiệu", to: "/gioi-thieu" }, { label: "Đội ngũ giáo viên" }]} />
-      {/* -mb-[120px]: nền + dải trang trí chạy xuống dưới đường sóng của chân trang */}
-      <section className="relative -mb-[120px] bg-[radial-gradient(ellipse_at_20%_10%,#ffffff_0%,transparent_35%),radial-gradient(ellipse_at_75%_25%,#ffffffcc_0%,transparent_30%),radial-gradient(ellipse_at_50%_0%,#fbe9f1_0%,transparent_45%),linear-gradient(180deg,#cfe8fa_0%,#e6f3fc_35%,#eef7fd_100%)]">
+      <section className="bg-[radial-gradient(ellipse_at_20%_10%,#ffffff_0%,transparent_35%),radial-gradient(ellipse_at_75%_25%,#ffffffcc_0%,transparent_30%),radial-gradient(ellipse_at_50%_0%,#fbe9f1_0%,transparent_45%),linear-gradient(180deg,#cfe8fa_0%,#e6f3fc_35%,#eef7fd_100%)]">
         <TeacherHero />
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
