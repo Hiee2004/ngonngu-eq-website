@@ -23,7 +23,6 @@ import { staticPages } from "./data/staticPages";
 import DocLibrary from "./pages/DocLibrary";
 import DocDetail from "./pages/DocDetail";
 import { useLang } from "./i18n/LangContext";
-import { LinkMasker } from "./components/LinkMask";
 const AdminApp = lazy(() => import("./AdminApp"));
 
 // Đổi trang thì cuộn lên đầu (trừ khi link có #khối)
@@ -65,7 +64,6 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
-      <LinkMasker /> {/* phần bộ lọc trên URL hiện thành ?s=<mã> */}
       <Routes>
         <Route element={<SiteLayout />}>
           <Route path="/" element={<Home />} />

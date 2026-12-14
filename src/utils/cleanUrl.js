@@ -84,7 +84,7 @@ export function useCleanParams(base, spec, version = 0) {
 
   useEffect(() => {
     if (!search) return;
-    // ?s=mã (bộ lọc đã mã hoá): hỏi máy chủ đường dẫn bộ lọc rồi mở
+    // ?s=mã (link cũ, hồi còn mã hoá bộ lọc): hỏi máy chủ đường dẫn rồi chuyển sang link dễ đọc
     if (code !== null) {
       let alive = true;
       resolveFilterCode(code, base).then((path) => {
