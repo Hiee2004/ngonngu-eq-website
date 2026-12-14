@@ -76,11 +76,21 @@ function TeacherHero() {
 }
 
 // Thẻ ngang: ảnh bên trái, tên - chức vụ - gạch - giới thiệu - Xem chi tiết bên phải
-function TeacherRow({ slug, name, role, bio, image }) {
+// trail: vệt bay nét đứt có vòng xoắn, thò ra từ góc dưới phải thẻ cuối hàng 1 (chỉ khổ 3 cột).
+// Các thẻ đều "relative" nên thẻ hàng sau vẽ đè lên phần vệt lấn vào, giống mẫu.
+function TeacherRow({ slug, name, role, bio, image, trail }) {
   const { t } = useLang();
   const to = `/giao-vien/${slug}`;
   return (
-    <article className="flex gap-4 rounded-2xl border border-[#e3eef8] bg-white p-4 shadow-[0_2px_10px_rgba(11,63,140,0.06)]">
+    <article className="relative flex gap-4 rounded-2xl border border-[#e3eef8] bg-white p-4 shadow-[0_2px_10px_rgba(11,63,140,0.06)]">
+      {trail && (
+        <svg viewBox="0 0 230 80" className="pointer-events-none absolute top-[calc(100%-30px)] left-[calc(100%-60px)] hidden w-[230px] text-sky lg:block" aria-hidden="true">
+          <path
+            d="M4 50 C30 64 60 74 90 66 C112 60 128 50 140 40 C152 28 150 10 138 10 C124 10 120 28 134 38 C148 48 175 46 230 40"
+            fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray="10 9" strokeLinecap="round"
+          />
+        </svg>
+      )}
       <Link to={to} className="w-[46%] shrink-0">
         <img src={image} alt={name} className="aspect-[220/300] w-full rounded-lg object-cover" />
       </Link>
@@ -119,12 +129,12 @@ export default function TeacherList() {
   return (
     <>
       <Breadcrumb items={[{ label: "Giới thiệu", to: "/gioi-thieu" }, { label: "Đội ngũ giáo viên" }]} />
-      <section className="bg-[radial-gradient(ellipse_at_20%_10%,#ffffff_0%,transparent_35%),radial-gradient(ellipse_at_75%_25%,#ffffffcc_0%,transparent_30%),radial-gradient(ellipse_at_50%_0%,#fbe9f1_0%,transparent_45%),linear-gradient(180deg,#cfe8fa_0%,#e6f3fc_35%,#eef7fd_100%)]">
+      <section className="overflow-x-clip bg-[radial-gradient(ellipse_at_20%_10%,#ffffff_0%,transparent_35%),radial-gradient(ellipse_at_75%_25%,#ffffffcc_0%,transparent_30%),radial-gradient(ellipse_at_50%_0%,#fbe9f1_0%,transparent_45%),linear-gradient(180deg,#cfe8fa_0%,#e6f3fc_35%,#eef7fd_100%)]">
         <TeacherHero />
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
-            {teachers?.map((x) => (
-              <TeacherRow key={x.slug} {...x} />
+            {teachers?.map((x, i) => (
+              <TeacherRow key={x.slug} {...x} trail={i === 2 && teachers.length > 3} />
             ))}
             {!teachers && [0, 1, 2].map((i) => <div key={i} className="h-[340px] animate-pulse rounded-2xl bg-white/70" />)}
           </div>
