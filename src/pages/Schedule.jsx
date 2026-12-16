@@ -40,8 +40,9 @@ export default function Schedule() {
     <>
       <Breadcrumb items={[{ label: "Góc học tập", to: "/goc-hoc-tap" }, { label: "Lịch khai giảng" }]} />
       {/* nền dưới cùng #edf5fc = màu trời trong tranh cuối trang, để không lộ đường nối */}
-      {/* nền trời có mây trắng + chút hồng như thiết kế */}
-      <div className="relative overflow-x-clip bg-[radial-gradient(ellipse_at_12%_18%,#ffffffd9_0%,transparent_28%),radial-gradient(ellipse_at_85%_12%,#ffffffd9_0%,transparent_26%),radial-gradient(ellipse_at_50%_0%,#fbeaf3_0%,transparent_40%),radial-gradient(ellipse_at_30%_45%,#ffffffb3_0%,transparent_30%),linear-gradient(180deg,#d6eafb_0%,#eaf4fd_30%,#f4f9fd_60%,#edf5fc_100%)]">
+      {/* nền trời mây: ảnh bầu trời tách từ thiết kế (đã xoá thẻ / chữ), phủ ngang ở trên cùng;
+          phía dưới nối bằng màu trời nhạt rồi về #edf5fc của tranh cuối trang */}
+      <div className="relative overflow-x-clip bg-[url(/decor/sch-sky.jpg),linear-gradient(180deg,#eef6ff_0%,#f3f8fd_50%,#edf5fc_100%)] bg-[length:100%_auto,100%_100%] bg-top bg-no-repeat">
         {/* lá xanh hai mép trên (tách từ thiết kế) */}
         <img src="/decor/sch-leaf-l.png" alt="" aria-hidden="true" className="pointer-events-none absolute top-0 left-0 hidden w-[149px] md:block" />
         <img src="/decor/sch-leaf-r.png" alt="" aria-hidden="true" className="pointer-events-none absolute top-0 right-0 hidden w-[77px] md:block" />
