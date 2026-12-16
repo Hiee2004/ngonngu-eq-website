@@ -6,6 +6,7 @@ import { useLang } from "../../i18n/LangContext";
 import useSite, { telLink } from "../../hooks/useSite";
 import useMenus from "../../hooks/useMenus";
 import MenuLink from "../ui/MenuLink";
+import { SCENE_PAGES } from "../ui/FooterScene";
 import { getSocialIcon } from "../../data/socialIcons";
 
 // Theo thiết kế: chữ trắng, tiêu đề cột không gạch chân, link có đường kẻ trắng
@@ -41,8 +42,8 @@ export default function Footer() {
     };
   }, [pathname]);
 
-  // Trang Đội ngũ giáo viên tự có tranh sách + đồi + sóng ngay phía trên (TeacherList.jsx): không vẽ sóng riêng
-  const ownWave = pathname !== "/giao-vien";
+  // Trang Đội ngũ giáo viên / Lịch khai giảng tự có tranh sách + đồi + sóng ngay phía trên (FooterScene): không vẽ sóng riêng
+  const ownWave = !SCENE_PAGES.includes(pathname);
 
   return (
     <footer className={`relative bg-sky ${ownWave ? "mt-[120px]" : ""}`}> {/* chừa đủ chỗ cho dải sóng cao 120px, không đè lên nội dung */}

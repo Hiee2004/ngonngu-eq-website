@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
 import useTeachers from "../hooks/useTeachers";
 import Breadcrumb from "../components/ui/Breadcrumb";
+import FooterScene from "../components/ui/FooterScene";
 import { useLang } from "../i18n/LangContext";
 
 // Chiếc lá xanh (vẽ bằng SVG) - ghép nhiều lá thành chùm ở góc băng tiêu đề
@@ -109,20 +110,6 @@ function TeacherRow({ slug, name, role, bio, image, trail }) {
   );
 }
 
-// Tranh cuối trang (cắt nguyên từ thiết kế): chồng sách + cây, đồi vàng / xanh / hồng, trái tim,
-// và luôn cả đường sóng xanh của chân trang - nên Footer ở trang này không vẽ sóng riêng (xem Footer.jsx).
-// Mép trên mờ dần để hoà vào nền trời của trang.
-function FooterScene() {
-  return (
-    <img
-      src="/decor/teacher-footer.jpg"
-      alt=""
-      aria-hidden="true"
-      className="mt-6 -mb-[3px] block h-[130px] w-full object-cover object-[left_bottom] [mask-image:linear-gradient(to_bottom,transparent,#000_12%)] sm:h-auto"
-    />
-  );
-}
-
 // /giao-vien: toàn bộ đội ngũ giáo viên
 export default function TeacherList() {
   const teachers = useTeachers(); // admin > Giáo viên
@@ -139,7 +126,7 @@ export default function TeacherList() {
             {!teachers && [0, 1, 2].map((i) => <div key={i} className="h-[340px] animate-pulse rounded-2xl bg-white/70" />)}
           </div>
         </div>
-        <FooterScene />
+        <FooterScene src="/decor/teacher-footer.jpg" />
       </section>
     </>
   );

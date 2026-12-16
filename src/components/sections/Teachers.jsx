@@ -10,17 +10,18 @@ export function TeacherCard({ slug, name, role, bio, image }) {
   const to = `/giao-vien/${slug}`;
   const { t } = useLang();
   return (
-    <article className="lift flex h-full flex-col overflow-hidden rounded-xl bg-white text-center">
+    <article className="lift flex h-full flex-col overflow-hidden rounded-xl border border-[#e3eef8] bg-white text-center">
       <Link to={to}>
-        <img src={image} alt={name} className="aspect-[279/206] w-full object-cover" />
+        {/* Ảnh giáo viên là ảnh dọc (dùng chung với trang /giao-vien): khung ngang lấy phần trên để không mất đầu */}
+        <img src={image} alt={name} className="aspect-[279/206] w-full object-cover object-[center_10%]" />
       </Link>
-      <div className="flex flex-1 flex-col px-5 pt-5 pb-5">
-        <h3 className="text-xl font-semibold text-navy">
+      <div className="flex flex-1 flex-col px-4 pt-4 pb-4">
+        <h3 className="text-[17px] leading-6 font-semibold text-navy">
           <Link to={to} className="hover:text-sky">{name}</Link>
         </h3>
-        <p className="font-light text-navy">{role}</p>
-        <p className="mt-3 line-clamp-3 font-light italic text-navy">{bio}</p>
-        <Link to={to} className="mt-auto flex items-center justify-center gap-2 pt-4 font-light text-sky hover:underline">
+        <p className="text-[15px] font-light text-navy">{role}</p>
+        <p className="mt-2 line-clamp-3 text-[15px] leading-[22px] font-light italic text-navy">{bio}</p>
+        <Link to={to} className="mt-auto flex items-center justify-center gap-1.5 pt-3 text-[15px] font-light text-sky hover:underline">
           {t("Xem chi tiết")} <FaArrowRight />
         </Link>
       </div>

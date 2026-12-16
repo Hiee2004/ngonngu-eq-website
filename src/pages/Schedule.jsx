@@ -6,6 +6,7 @@ import useFetch from "../hooks/useFetch";
 import { fallbackLevels } from "../utils/scheduleApi";
 import ProgramGoals from "../components/sections/programs/ProgramGoals";
 import Breadcrumb from "../components/ui/Breadcrumb";
+import FooterScene from "../components/ui/FooterScene";
 import { useLang } from "../i18n/LangContext";
 
 function ScheduleCard({ level, title, summary, imageUrl, slug, classCount }) {
@@ -38,7 +39,8 @@ export default function Schedule() {
   return (
     <>
       <Breadcrumb items={[{ label: "Góc học tập", to: "/goc-hoc-tap" }, { label: "Lịch khai giảng" }]} />
-      <div className="relative bg-gradient-to-b from-[#dff1fd] via-[#f3f9fe] to-white">
+      {/* nền dưới cùng #edf5fc = màu trời trong tranh cuối trang, để không lộ đường nối */}
+      <div className="relative bg-gradient-to-b from-[#dff1fd] via-[#f3f9fe] to-[#edf5fc]">
         <div className="mx-auto max-w-7xl px-4 pt-16 pb-6">
           <ProgramGoals />
           <h1 className="reveal mt-24 text-center text-3xl font-semibold uppercase text-navy md:text-4xl">{t("Lịch khai giảng")}</h1>
@@ -49,12 +51,8 @@ export default function Schedule() {
             {!levels && [0, 1, 2].map((i) => <div key={i} className="h-[460px] animate-pulse rounded-xl bg-white/70" />)}
           </div>
         </div>
-        {/* đồi cỏ vàng - xanh - hồng, nối vào sóng xanh của chân trang */}
-        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" className="block h-24 w-full md:h-40" aria-hidden="true">
-          <path d="M0 120 C 300 60 600 150 900 110 S 1300 40 1440 70 V160 H0Z" fill="#fdf3a7" opacity=".8" />
-          <path d="M0 140 C 350 90 700 160 1000 120 S 1350 70 1440 100 V160 H0Z" fill="#cfe9a0" opacity=".8" />
-          <path d="M600 160 C 900 120 1200 120 1440 90 V160Z" fill="#f9c8dc" opacity=".7" />
-        </svg>
+        {/* tranh sách + đồi cỏ + sóng xanh cắt từ thiết kế, nối thẳng vào chân trang */}
+        <FooterScene src="/decor/schedule-footer.jpg" />
       </div>
     </>
   );

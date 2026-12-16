@@ -99,8 +99,13 @@ export default function LearningHub() {
 
       <Block className="pb-16">
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#fde4ec] via-[#fdeef0] to-[#fdf3ea]">
-          <img src={parentsCorner.image} alt="" className="absolute right-0 bottom-0 hidden h-full w-auto md:block" />
-          <div className="relative px-8 py-10 md:w-3/5 md:px-20">
+          {/* Ảnh nền trắng: mix-blend-multiply cho phần trắng ăn theo nền hồng, mép trái mờ dần -> không bị chia nửa trắng nửa hồng */}
+          <img
+            src={parentsCorner.image}
+            alt=""
+            className="absolute inset-y-0 right-0 hidden h-full w-[60%] object-cover object-right mix-blend-multiply [mask-image:linear-gradient(to_right,transparent,#000_30%)] md:block"
+          />
+          <div className="relative px-8 py-10 md:w-1/2 md:px-20">
             <h2 className="text-3xl font-semibold uppercase text-navy md:text-4xl">{t(parentsCorner.title)}</h2>
             <p className="mt-3 text-lg md:text-xl">{t(parentsCorner.text)}</p>
             <ArrowLink to={parentsCorner.to} className="mt-6 px-12 py-4">Khám phá ngay</ArrowLink>

@@ -1,26 +1,29 @@
 import { programGoals } from "../../../data/pages";
-import { tones } from "../../ui/tone";
-import { goalIcons } from "../../ui/GoalIcons";
 import { useLang } from "../../../i18n/LangContext";
 
-// 4 mục tiêu đầu trang Chương trình học / Luyện thi / Lịch khai giảng / Góc học tập.
-// Thẻ nền trắng đặc (không trong mờ), viền + bóng theo màu; chữ giữ đúng 2 dòng như dữ liệu, không gãy thêm.
+// Icon tròn cắt nguyên từ thiết kế (public/decor/goal-*.png), không tự vẽ
+const icons = {
+  book: "/decor/goal-ngon-ngu.png",
+  heart: "/decor/goal-cam-xuc.png",
+  brain: "/decor/goal-tu-duy.png",
+  trophy: "/decor/goal-the-hien.png",
+};
+
+// Nền nhạt từng thẻ lấy đúng màu trong thiết kế
+const cardBg = { sun: "bg-[#fffcf2]", leaf: "bg-[#fafcf5]", sky: "bg-[#f2fbfe]", rose: "bg-[#fdf3f6]" };
+
+// 4 mục tiêu đầu trang Chương trình học / Luyện thi / Lịch khai giảng / Góc học tập (khối dùng chung).
+// Theo thiết kế: thẻ nền màu nhạt, không viền, không bóng; icon tròn bên trái, chữ 2 dòng bên phải.
 export default function ProgramGoals() {
   const { t } = useLang();
   return (
-    <div className="reveal-stagger grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-      {programGoals.map((g) => {
-        const tone = tones[g.color];
-        const Icon = goalIcons[g.icon];
-        return (
-          <div key={g.label} className={`lift flex items-center gap-4 rounded-2xl border-2 bg-white px-5 py-4 shadow-[0_6px_18px_rgba(11,63,140,0.10)] ${tone.border}`}>
-            <span className="h-20 w-20 shrink-0 2xl:h-24 2xl:w-24">
-              <Icon />
-            </span>
-            <p className="whitespace-pre text-lg leading-snug font-semibold text-navy 2xl:text-xl">{t(g.label)}</p>
-          </div>
-        );
-      })}
+    <div className="reveal-stagger grid grid-cols-1 gap-[13px] sm:grid-cols-2 xl:grid-cols-4">
+      {programGoals.map((g) => (
+        <div key={g.label} className={`lift flex h-[95px] items-center gap-5 rounded-[10px] px-[29px] ${cardBg[g.color]}`}>
+          <img src={icons[g.icon]} alt="" aria-hidden="true" className="h-[87px] w-[87px] shrink-0" />
+          <p className="whitespace-pre text-lg leading-[25px] font-semibold text-navy">{t(g.label)}</p>
+        </div>
+      ))}
     </div>
   );
 }
