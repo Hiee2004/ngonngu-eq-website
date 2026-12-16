@@ -8,72 +8,8 @@ import { useLang } from "../../i18n/LangContext";
 import useSite from "../../hooks/useSite";
 import { searchUrl } from "../../utils/cleanUrl";
 
-function FlagVN() {
-  return (
-    <svg viewBox="0 0 30 20" className="h-4 w-6" aria-label="Tiếng Việt">
-      <rect width="30" height="20" fill="#DA251D" />
-      <polygon points="15,4 16.76,9.43 22.47,9.43 17.85,12.79 19.61,18.21 15,14.86 10.39,18.21 12.15,12.79 7.53,9.43 13.24,9.43" fill="#FFFF00" />
-    </svg>
-  );
-}
-
-// Chọn ngôn ngữ: lá cờ + mũi tên, bấm ra danh sách Tiếng Việt / English
-function LangSwitch({ lang, setLang }) {
-  const [open, setOpen] = useState(false);
-  const langs = [
-    { code: "vi", label: "Tiếng Việt", Flag: FlagVN },
-    { code: "en", label: "English", Flag: FlagEN },
-  ];
-  const Current = langs.find((l) => l.code === lang)?.Flag ?? FlagVN;
-  return (
-    <div className="relative" onMouseLeave={() => setOpen(false)}>
-      {/* Như thiết kế: chỉ lá cờ + mũi tên trắng nằm thẳng trên thanh xanh */}
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        className="flex items-center gap-1 py-1 text-white transition hover:scale-105"
-        aria-label={lang === "en" ? "Choose language" : "Chọn ngôn ngữ"}
-        aria-expanded={open}
-      >
-        <span className="overflow-hidden"><Current /></span>
-        <FaCaretDown className={`transition-transform ${open ? "rotate-180" : ""}`} />
-      </button>
-      {open && (
-        <div className="absolute top-full right-0 z-50 w-40 rounded-xl bg-white py-1 shadow-lg ring-1 ring-black/5">
-          {langs.map(({ code, label, Flag }) => (
-            <button
-              key={code}
-              type="button"
-              onClick={() => {
-                setLang(code);
-                setOpen(false);
-              }}
-              className={`flex w-full items-center gap-3 px-4 py-2 text-left hover:bg-ice ${code === lang ? "font-semibold text-sky" : "font-light text-navy"}`}
-            >
-              <Flag /> {label}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function FlagEN() {
-  return (
-    <svg viewBox="0 0 60 30" className="h-4 w-6" aria-label="English">
-      <clipPath id="uk"><path d="M0,0 v30 h60 v-30 z" /></clipPath>
-      <path d="M0,0 v30 h60 v-30 z" fill="#012169" />
-      <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" strokeWidth="6" clipPath="url(#uk)" />
-      <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" strokeWidth="3" clipPath="url(#uk)" />
-      <path d="M30,0 v30 M0,15 h60" stroke="#fff" strokeWidth="10" />
-      <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" strokeWidth="6" />
-    </svg>
-  );
-}
-
 export default function Header() {
-  const { lang, setLang, t } = useLang();
+  const { t } = useLang();
   const { info } = useSite(); // logo: admin > Cấu hình chung > Logo
   const menu = useMenus().header; // admin sửa ở /admin/menus
   const [open, setOpen] = useState(false); // menu điện thoại
@@ -91,7 +27,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">
-      {/* Thanh trên cùng: tìm kiếm + ngôn ngữ */}
+      {/* Thanh trên cùng: ô tìm kiếm (đã bỏ nút chọn ngôn ngữ) */}
       <div className="bg-sky">
         <div className="mx-auto flex h-[37px] max-w-7xl items-center justify-end gap-5 px-4">
           <form onSubmit={search} className="flex h-[29px] w-full max-w-[275px] items-center rounded-full bg-white pr-3 pl-4">
@@ -105,7 +41,6 @@ export default function Header() {
               <FaSearch />
             </button>
           </form>
-          <LangSwitch lang={lang} setLang={setLang} />
         </div>
       </div>
 

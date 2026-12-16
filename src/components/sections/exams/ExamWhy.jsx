@@ -8,7 +8,7 @@ export default function ExamWhy() {
   return (
     <section className="bg-[#f3f8f6]">
       <div className="reveal-stagger mx-auto grid max-w-7xl items-center gap-10 px-4 py-6 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-        <img src={examWhy.image} alt={t("Kiến thức là hành trang cho tương lai")} className="aspect-[719/502] w-full object-cover mix-blend-multiply" /> {/* ảnh nền trắng: multiply cho phần trắng hoà vào màu nền khối, không thành khung trắng */}
+        <img src={examWhy.image} alt={t("Kiến thức là hành trang cho tương lai")} className="aspect-[719/502] w-full rounded-lg object-cover" />
         <div>
           <h2 className="text-2xl leading-snug font-semibold text-navy md:text-3xl">
             {t("Vì sao nên chọn")}

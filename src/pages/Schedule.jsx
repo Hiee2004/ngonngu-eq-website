@@ -40,9 +40,20 @@ export default function Schedule() {
     <>
       <Breadcrumb items={[{ label: "Góc học tập", to: "/goc-hoc-tap" }, { label: "Lịch khai giảng" }]} />
       {/* nền dưới cùng #edf5fc = màu trời trong tranh cuối trang, để không lộ đường nối */}
-      <div className="relative bg-gradient-to-b from-[#dff1fd] via-[#f3f9fe] to-[#edf5fc]">
-        <div className="mx-auto max-w-7xl px-4 pt-16 pb-6">
-          <ProgramGoals />
+      {/* nền trời có mây trắng + chút hồng như thiết kế */}
+      <div className="relative overflow-x-clip bg-[radial-gradient(ellipse_at_12%_18%,#ffffffd9_0%,transparent_28%),radial-gradient(ellipse_at_85%_12%,#ffffffd9_0%,transparent_26%),radial-gradient(ellipse_at_50%_0%,#fbeaf3_0%,transparent_40%),radial-gradient(ellipse_at_30%_45%,#ffffffb3_0%,transparent_30%),linear-gradient(180deg,#d6eafb_0%,#eaf4fd_30%,#f4f9fd_60%,#edf5fc_100%)]">
+        {/* lá xanh hai mép trên (tách từ thiết kế) */}
+        <img src="/decor/sch-leaf-l.png" alt="" aria-hidden="true" className="pointer-events-none absolute top-0 left-0 hidden w-[149px] md:block" />
+        <img src="/decor/sch-leaf-r.png" alt="" aria-hidden="true" className="pointer-events-none absolute top-0 right-0 hidden w-[77px] md:block" />
+        <div className="mx-auto max-w-7xl px-4 pt-[52px] pb-6">
+          <div className="relative">
+            <ProgramGoals />
+            {/* tim + nét hồng, nét vàng, máy bay giấy + vệt nét đứt: chỉ khi 4 thẻ nằm 1 hàng (xl) */}
+            <img src="/decor/sch-heart.png" alt="" aria-hidden="true" className="pointer-events-none absolute top-[73px] left-[-14px] hidden w-[195px] xl:block" />
+            <img src="/decor/sch-swoosh.png" alt="" aria-hidden="true" className="pointer-events-none absolute top-[111px] left-[430px] hidden w-[318px] xl:block" />
+            <img src="/decor/sch-dash.png" alt="" aria-hidden="true" className="pointer-events-none absolute top-[70px] left-[949px] hidden w-[212px] xl:block" />
+            <img src="/decor/sch-plane.png" alt="" aria-hidden="true" className="pointer-events-none absolute top-[2px] left-[1128px] hidden w-[91px] xl:block" />
+          </div>
           <h1 className="reveal mt-24 text-center text-3xl font-semibold uppercase text-navy md:text-4xl">{t("Lịch khai giảng")}</h1>
           <div className="reveal-stagger mt-10 grid gap-8 md:grid-cols-3">
             {levels?.map((s) => (

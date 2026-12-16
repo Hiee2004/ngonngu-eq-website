@@ -90,7 +90,7 @@ export const examWhy = {
     "Mỗi lộ trình được thiết kế riêng theo năng lực đầu vào, bám sát cấu trúc đề thi mới và có bài kiểm tra định kỳ để phụ huynh theo dõi tiến bộ của con.",
     "Đội ngũ giáo viên giàu kinh nghiệm luyện thi chấm chữa chi tiết từng bài, chỉ ra lỗi sai và cách khắc phục, giúp học sinh vững vàng bước vào phòng thi.",
   ],
-  image: "/uploads/media/about-method-f8f7810b.jpg", // ảnh tạm; khi có ảnh riêng thì tải vào Thư viện và đổi lại
+  image: "/decor/exam-why.jpg", // ảnh "Kiến thức là hành trang cho tương lai" theo thiết kế
 };
 
 export const schedules = [
