@@ -19,18 +19,18 @@ export function CourseCard({ slug, level, title, image, points, to, showBadge = 
         </Link>
         {showBadge && <span className={`absolute -bottom-5 left-8 rounded-t-2xl rounded-br-2xl px-8 py-2 text-xl font-semibold text-white ${color.badge}`}>{t(level)}</span>}
       </div>
-      <div className={`flex flex-1 flex-col px-9 pb-6 ${showBadge ? "pt-10" : "pt-7"}`}>
-        <h3 className="text-2xl font-semibold text-navy">
+      <div className={`flex flex-1 flex-col px-7 pb-5 ${showBadge ? "pt-9" : "pt-7"}`}>
+        <h3 className="text-xl font-semibold text-navy">
           <Link to={to} className="hover:text-sky">{title}</Link>
         </h3>
-        <ul className="mt-4 space-y-3">
+        <ul className="mt-3 space-y-1">
           {points.map((p) => (
-            <li key={p} className="flex items-center gap-4 text-lg font-light text-navy">
-              <FaCheckCircle className={`shrink-0 text-2xl ${color.check}`} /> {p}
+            <li key={p} className="flex items-center gap-3 text-base leading-7 font-light text-navy">
+              <FaCheckCircle className={`shrink-0 text-[22px] ${color.check}`} /> {p}
             </li>
           ))}
         </ul>
-        <Link to={to} className={`mt-auto flex items-center justify-center gap-2 pt-6 text-lg font-light ${color.text} hover:underline`}>
+        <Link to={to} className={`mt-auto flex items-center justify-center gap-2 pt-5 font-light ${color.text} hover:underline`}>
           <span className="link-fx flex items-center gap-2">
           {t("Xem chi tiết")} <FaArrowRight /></span>
         </Link>

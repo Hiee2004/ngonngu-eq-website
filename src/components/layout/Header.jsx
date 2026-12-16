@@ -27,17 +27,16 @@ function LangSwitch({ lang, setLang }) {
   const Current = langs.find((l) => l.code === lang)?.Flag ?? FlagVN;
   return (
     <div className="relative" onMouseLeave={() => setOpen(false)}>
-      {/* Viên trắng nổi trên thanh xanh: cờ + VI/EN + mũi tên */}
+      {/* Như thiết kế: chỉ lá cờ + mũi tên trắng nằm thẳng trên thanh xanh */}
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="my-1 flex items-center gap-1.5 rounded-full bg-white py-1 pr-2 pl-1.5 text-sm font-bold text-navy shadow-[0_2px_8px_rgba(11,63,140,0.35)] ring-2 ring-white/60 transition hover:scale-105 hover:shadow-[0_0_14px_rgba(253,201,15,0.9)]"
+        className="flex items-center gap-1 py-1 text-white transition hover:scale-105"
         aria-label={lang === "en" ? "Choose language" : "Chọn ngôn ngữ"}
         aria-expanded={open}
       >
-        <span className="overflow-hidden rounded-[3px] shadow-sm ring-1 ring-black/10"><Current /></span>
-        {lang === "en" ? "EN" : "VI"}
-        <FaCaretDown className={`text-sky transition-transform ${open ? "rotate-180" : ""}`} />
+        <span className="overflow-hidden"><Current /></span>
+        <FaCaretDown className={`transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
         <div className="absolute top-full right-0 z-50 w-40 rounded-xl bg-white py-1 shadow-lg ring-1 ring-black/5">
@@ -94,8 +93,8 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-white shadow-sm">
       {/* Thanh trên cùng: tìm kiếm + ngôn ngữ */}
       <div className="bg-sky">
-        <div className="mx-auto flex h-11 max-w-7xl items-center justify-end gap-6 px-4">
-          <form onSubmit={search} className="flex h-8 w-full max-w-sm items-center rounded-full bg-white pr-3 pl-5">
+        <div className="mx-auto flex h-[37px] max-w-7xl items-center justify-end gap-5 px-4">
+          <form onSubmit={search} className="flex h-[29px] w-full max-w-[275px] items-center rounded-full bg-white pr-3 pl-4">
             <input
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
@@ -111,16 +110,16 @@ export default function Header() {
       </div>
 
       {/* Logo + menu */}
-      <div className="mx-auto flex h-24 max-w-7xl items-center justify-between gap-6 px-4">
+      <div className="mx-auto flex h-[75px] max-w-7xl items-center justify-between gap-6 px-4">
         <Link to="/" className="shrink-0">
-          <span className="logo-shine" style={{ "--logo": `url("${info.logoUrl}")` }}><img src={info.logoUrl} alt={info.siteName} className="block h-20 w-auto" /></span>
+          <span className="logo-shine" style={{ "--logo": `url("${info.logoUrl}")` }}><img src={info.logoUrl} alt={info.siteName} className="block h-[62px] w-auto" /></span>
         </Link>
 
-        <nav className="hidden items-center gap-5 whitespace-nowrap xl:flex 2xl:gap-9">
+        <nav className="hidden items-center gap-10 whitespace-nowrap xl:flex 2xl:gap-12">
           {menu.map((item) =>
             item.children?.length ? (
               <div key={item.label + item.url} className="group relative">
-                <MenuLink url={item.url} className="nav-link flex items-center gap-1 py-8 font-light text-navy hover:text-sky 2xl:text-lg">
+                <MenuLink url={item.url} className="nav-link flex items-center gap-1 py-[26px] font-light text-navy hover:text-sky">
                   {t(item.label)} <FaCaretDown className="text-sm" />
                 </MenuLink>
                 <div className="invisible absolute top-full left-0 min-w-56 translate-y-2 rounded-xl bg-white py-2 opacity-0 shadow-lg ring-1 ring-black/5 transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
@@ -132,14 +131,14 @@ export default function Header() {
                 </div>
               </div>
             ) : (
-              <MenuLink key={item.label + item.url} url={item.url} className="nav-link py-8 font-light text-navy hover:text-sky 2xl:text-lg">
+              <MenuLink key={item.label + item.url} url={item.url} className="nav-link py-[26px] font-light text-navy hover:text-sky">
                 {t(item.label)}
               </MenuLink>
             ),
           )}
         </nav>
 
-        <button type="button" onClick={() => setConsult(true)} className="hidden shrink-0 whitespace-nowrap btn-fx rounded-full bg-sky px-6 py-3 font-light text-white xl:inline-block 2xl:px-8 2xl:text-lg">
+        <button type="button" onClick={() => setConsult(true)} className="hidden shrink-0 whitespace-nowrap btn-fx rounded-full bg-sky px-6 py-2 font-light text-white xl:inline-block">
           {t("Đăng ký tư vấn")}
         </button>
 

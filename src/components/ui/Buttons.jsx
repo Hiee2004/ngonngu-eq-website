@@ -6,7 +6,7 @@ import { useLang } from "../../i18n/LangContext";
 export function ViewAllLink({ to, className = "" }) {
   const { t } = useLang();
   return (
-    <Link to={to} className={`inline-block shrink-0 btn-fx rounded-full bg-sky px-14 py-3 font-semibold uppercase text-white ${className}`}>
+    <Link to={to} className={`inline-block shrink-0 btn-fx rounded-full bg-sky px-11 py-2 font-semibold uppercase text-white ${className}`}>
       {t("Xem tất cả")}
     </Link>
   );

@@ -109,7 +109,7 @@ export default function Consult() {
   return (
     <section id="tu-van" className="mx-auto max-w-7xl scroll-mt-40 px-4 py-14">
       <div className="mb-8 text-center">
-        <h2 className="text-3xl font-semibold uppercase text-navy md:text-4xl">{t("Bắt đầu từ việc hiểu con")}</h2>
+        <h2 className="text-2xl font-semibold uppercase text-navy md:text-[30px]">{t("Bắt đầu từ việc hiểu con")}</h2>
         <p className="mx-auto mt-3 max-w-4xl text-lg font-light text-navy md:text-xl">
           {t("Mỗi học sinh có một điểm mạnh, một nhu cầu và một hành trình riêng. Hãy để chúng tôi cùng gia đình tìm chương trình phù hợp")}
         </p>

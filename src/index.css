@@ -10,6 +10,8 @@
   --color-rose: #e5195f;     /* hồng: trích dẫn, số liệu */
   --font-script: "Dancing Script", cursive; /* chữ viết tay */
   --font-sans: "Lexend", system-ui, sans-serif;
+  /* Khung nội dung theo thiết kế: rộng ~1188px (max-w-7xl + px-4), mặc định Tailwind là 1280px */
+  --container-7xl: 76.25rem;
 }
 
 body {
@@ -271,7 +273,7 @@ main { overflow-x: clip; } /* khối trượt từ 2 bên không làm trang bị
 
 /* ===== Hiệu ứng chân trang (giống Camel) =====
    footer-reveal : cuộn tới chân trang thì 4 cột lần lượt trượt lên (JS thêm class is-visible)
-   footer-title  : gạch vàng dưới tiêu đề cột, rê chuột vào cột thì gạch dài ra
+   footer-title  : thiết kế không có gạch dưới tiêu đề -> gạch vàng chỉ hiện ra khi rê chuột vào cột
    footer-link   : link hiện dấu "›" và trượt sang phải khi rê chuột */
 @layer components {
   .footer-reveal > * {
@@ -290,13 +292,13 @@ main { overflow-x: clip; } /* khối trượt từ 2 bên không làm trang bị
     position: absolute;
     left: 0;
     bottom: 0;
-    width: 36px;
+    width: 0;
     height: 3px;
     border-radius: 3px;
     background: var(--color-sun);
     transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .footer-reveal > *:hover .footer-title::after { width: 72px; }
+  .footer-reveal > *:hover .footer-title::after { width: 56px; }
 
   .footer-link {
     display: flex;
@@ -313,7 +315,7 @@ main { overflow-x: clip; } /* khối trượt từ 2 bên không làm trang bị
     font-weight: 700;
     transition: width 0.25s ease, opacity 0.25s ease, margin 0.25s ease;
   }
-  .footer-link:hover { color: #fff; transform: translateX(4px); }
+  .footer-link:hover { color: var(--color-sun); transform: translateX(4px); }
   .footer-link:hover::before { width: 0.6em; margin-right: 0.25em; opacity: 1; }
 
   @media (prefers-reduced-motion: reduce) {

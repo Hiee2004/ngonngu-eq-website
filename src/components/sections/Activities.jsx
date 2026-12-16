@@ -12,7 +12,7 @@ export function ActivityCard({ date, image, title, summary, to }) {
     <article className="lift flex h-full flex-col overflow-hidden rounded-xl border border-sky/60 bg-white">
       <div className="relative">
         <Link to={to}>
-          <img src={image} alt={title} className="aspect-[471/262] w-full object-cover" />
+          <img src={image} alt={title} className="aspect-[472/293] w-full object-cover" />
         </Link>
         <span className="absolute bottom-0 left-6 flex items-center gap-2 rounded-t-lg bg-white px-5 py-2 text-lg font-light text-navy">
           <FaRegCalendarAlt className="text-red-500" /> {date}

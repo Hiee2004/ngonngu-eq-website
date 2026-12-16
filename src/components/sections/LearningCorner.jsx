@@ -36,7 +36,7 @@ export default function LearningCorner() {
           {f && <article className="flex flex-col rounded-xl bg-white p-5 lg:col-start-3 lg:row-span-2 lg:row-start-1">
             <div className="rounded-xl bg-ice p-7">
               <div className="flex items-center justify-between gap-4">
-                <h3 className="text-2xl font-semibold uppercase text-navy md:text-3xl">{t(heading)}</h3>
+                <h3 className="text-xl font-semibold uppercase text-navy md:text-2xl">{t(heading)}</h3>
                 <Link to="/goc-hoc-tap" className="flex shrink-0 items-center gap-2 text-navy hover:text-sky">
                   {t("Xem tất cả")} <FaArrowRight className="text-sm" />
                 </Link>
